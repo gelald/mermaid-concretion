@@ -1,0 +1,44 @@
+graph TD
+    %% 定义样式
+    classDef protagonist fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef enemy fill:#ff9999,stroke:#333,stroke-width:2px;
+    classDef ally fill:#99ccff,stroke:#333,stroke-width:2px;
+    classDef neutral fill:#ffffcc,stroke:#333,stroke-width:2px;
+
+    subgraph GTA_III [GTA III - 自由城]
+        Leone[里昂家族<br>黑手党]:::ally
+        Yakuza[雅库扎<br>日本帮]:::ally
+        Cartel[哥伦比亚帮<br>最终BOSS]:::enemy
+        Triads[三合会]:::neutral
+        Forelli[弗雷利家族]:::enemy
+        
+        Leone ---|敌对| Forelli
+        Leone ---|敌对| Triads
+        Leone -.->|利用| Claude[主角: 克劳德]:::protagonist
+        Claude ---|合作| Yakuza
+        Claude ---|死斗| Cartel
+    end
+
+    subgraph GTA_VC [GTA: Vice City - 罪恶都市]
+        Vercetti[维赛迪家族<br>主角势力]:::protagonist
+        Cubans[古巴帮]:::ally
+        Haitians[海地帮]:::enemy
+        Sharks[鲨鱼帮]:::neutral
+        
+        Vercetti ---|结盟| Cubans
+        Cubans ---|世仇| Haitians
+        Vercetti ---|消灭| Haitians
+        Sharks ---|被操控| Mendez[门德斯兄弟<br>前传反派]:::enemy
+    end
+
+    subgraph GTA_SA [GTA: San Andreas - 圣安地列斯]
+        GSF[格罗夫街家族<br>绿帮]:::protagonist
+        Ballas[巴拉斯帮<br>紫帮]:::enemy
+        Aztecas[阿兹特克帮<br>蓝帮]:::ally
+        Vagos[维戈斯帮<br>黄帮]:::enemy
+        
+        GSF ---|死敌| Ballas
+        GSF ---|盟友| Aztecas
+        Ballas ---|盟友| Vagos
+        Aztecas ---|敌对| Vagos
+    end
